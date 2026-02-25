@@ -1,0 +1,27 @@
+-- Create Loading Screen
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local TextLabel = Instance.new("TextLabel")
+
+ScreenGui.Parent = game.CoreGui
+
+Frame.Parent = ScreenGui
+Frame.Size = UDim2.new(1,0,1,0)
+Frame.BackgroundColor3 = Color3.fromRGB(15,15,15)
+
+TextLabel.Parent = Frame
+TextLabel.Size = UDim2.new(1,0,0.1,0)
+TextLabel.Position = UDim2.new(0,0,0.45,0)
+TextLabel.Text = "Loading StarHub..."
+TextLabel.TextColor3 = Color3.fromRGB(255,255,255)
+TextLabel.TextScaled = true
+TextLabel.BackgroundTransparency = 1
+
+-- Wait 3 seconds
+task.wait(3)
+
+-- Remove loading screen
+ScreenGui:Destroy()
+
+-- Load your actual hub
+loadstring(game:HttpGet("https://pastefy.app/ZzfJMlmw/raw"))()
